@@ -1,0 +1,29 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: SpringAIDemo
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: helloworld
+      database: 1
+  elasticsearch:
+    uris: http://127.0.0.1:9200
+  ai:
+    dashscope:
+      #      注意这个理是使用阿里云百炼平台的API-KEY
+      api-key: sk-331dd7f8811f4e8e99bb4441bb2b0e2a
+      model: deepseek-r1
+      embedding:
+        options:
+          #      嵌入的向量模型
+          model: text-embedding-v2
+    vectorstore:
+      elasticsearch:
+        initialize-schema: true
+        index-name: spring-ai-rag
+        dimensions: 1536
+        similarity: cosine
+        batching-strategy: TOKEN_COUNT
